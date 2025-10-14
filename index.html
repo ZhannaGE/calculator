@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💪 1RM Calculator — 2025</title>
+  <meta name="description" content="Онлайн калькулятор 1RM 2025 для расчета максимального рабочего веса в жиме, приседаниях и становой тяге. План тренировок, подходы и повторения. Удобный и современный дизайн.">
+  <meta name="keywords" content="1RM калькулятор, расчет максимального веса, тренировки, жим лежа, приседания, становая тяга, фитнес онлайн, рабочий вес, спортивный калькулятор">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="header">
+  <h1 id="title">💪 Калькулятор жима </h1>
+  <label for="langSelect">
+  <select id="langSelect" class="lang-select">
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="en">🇺🇸 English</option>
+  </select>
+  </label>
+</div>
+
+<form id="calcForm">
+  <label id="label-exercise">Упражнение
+    <select id="exercise">
+      <option value="bench">Жим лёжа</option>
+      <option value="squat">Приседания</option>
+      <option value="deadlift">Становая тяга</option>
+    </select>
+  </label>
+  <label id="label-weight">Вес (кг)
+    <input type="number" id="weight" min="1" placeholder="например, 100">
+  </label>
+  <label id="label-reps">Повторения
+    <input type="number" id="reps" min="1" max="15" placeholder="например, 8">
+  </label>
+  <label id="label-formula">Формула
+    <select id="formula">
+      <option value="Brzycki">Brzycki</option>
+      <option value="Epley">Epley</option>
+      <option value="Lander">Lander</option>
+      <option value="Mayhew">Mayhew</option>
+      <option value="Wathen">Wathen</option>
+    </select>
+  </label>
+
+  <div class="buttons">
+    <button type="button" class="btn-calc" id="calcBtn">Рассчитать</button>
+    <button type="reset" class="btn-reset">Сброс</button>
+    <button type="button" class="btn-share" id="shareBtn">📤 Поделиться</button>
+  </div>
+</form>
+
+<div class="result-card" id="result">
+  <div class="one-rm-display" id="oneRm"></div>
+  <p id="feedback" style="text-align:center; font-size:1.1rem;"></p>
+
+  <div class="progress-container">
+    <div class="progress-block">
+      <div class="progress-header">
+        <span class="progress-percent">60%</span>
+        <span class="progress-weight" id="val-60">— кг</span>
+      </div>
+      <div id="bar-60" class="progress-bar-inner"></div>
+    </div>
+    <div class="progress-block">
+      <div class="progress-header">
+        <span class="progress-percent">70%</span>
+        <span class="progress-weight" id="val-70">— кг</span>
+      </div>
+      <div id="bar-70" class="progress-bar-inner"></div>
+    </div>
+    <div class="progress-block">
+      <div class="progress-header">
+        <span class="progress-percent">80%</span>
+        <span class="progress-weight" id="val-80">— кг</span>
+      </div>
+      <div id="bar-80" class="progress-bar-inner"></div>
+    </div>
+    <div class="progress-block">
+      <div class="progress-header">
+        <span class="progress-percent">90%</span>
+        <span class="progress-weight" id="val-90">— кг</span>
+      </div>
+      <div id="bar-90" class="progress-bar-inner"></div>
+    </div>
+  </div>
+
+  <div class="formula-comparison" id="formulaComparison" style="display:none;">
+    <h3 id="comparison-title" style="text-align:center; margin-top:0;">Сравнение формул</h3>
+    <table id="comparisonTable">
+      <thead>
+        <tr>
+          <th id="th-formula">Формула</th>
+          <th id="th-1rm">1RM (кг)</th>
+        </tr>
+      </thead>
+      <tbody id="comparisonBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tips">
+    <button id="toggle-tips">Показать советы</button>
+    <ul id="tips-list" style="display:none;"></ul>
+  </div>
+</div>
+
+<div id="history"></div>
+<script src="script.js"></script>
+</body>
+</html>
